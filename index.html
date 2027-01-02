@@ -37,7 +37,7 @@ h1,h2,h3,p{margin:0}
 .nav{position:fixed;inset:0 0 auto;z-index:50;height:48px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(16px,3.3vw,48px);background:rgba(10,10,10,.92);border-bottom:1px solid var(--line);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 .brand{font:700 14px/1 var(--en);letter-spacing:.14em;color:var(--ink);direction:ltr}
 .links{display:flex;gap:clamp(14px,2vw,28px);font-size:13.5px}
-.links a{color:var(--txt);transition:color .2s}
+.links a{color:var(--txt);transition:color .2s;white-space:nowrap}
 .links a:hover{color:var(--ink)}.links a.on{color:var(--acc)}
 
 /* hero */
@@ -110,7 +110,32 @@ video.pv.on{opacity:1}
 .grow h3{font:500 17px/1.4 var(--en);color:var(--ink);direction:ltr;text-align:right}
 .grow p{font-size:13.5px;line-height:1.8;color:var(--mut)}
 @media (max-width:900px){.tools{grid-template-columns:1fr}.tools-img{min-height:0;aspect-ratio:3/2}}
+@media (max-width:400px){.links{gap:10px;font-size:11.5px}.nav{padding:0 10px}}
 @media (max-width:600px){.grow{grid-template-columns:1fr;padding:18px 16px}.grow .k{grid-row:auto;padding:0}}
+/* blog */
+.bgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.bcard{display:flex;flex-direction:column;text-align:right;border-radius:12px;overflow:hidden;background:#111;border:1px solid var(--line);transition:border-color .3s,transform .5s var(--ease);cursor:pointer}
+.bcard:hover{border-color:var(--line2);transform:translateY(-4px)}
+.bcard .bi{aspect-ratio:16/10;overflow:hidden;background:#141414}
+.bcard .bi img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.bcard:hover .bi img{transform:scale(1.05)}
+.bcard .bb{padding:20px 20px 22px;display:flex;flex-direction:column;gap:10px;flex:1}
+.bmeta{font:500 10.5px/1 var(--en);letter-spacing:.22em;color:var(--mut);text-transform:uppercase;direction:ltr;text-align:right}
+.bcard h3{font:600 18px/1.5 var(--ar);color:var(--ink)}
+.bcard p{font-size:13.5px;line-height:1.85;color:var(--mut);flex:1}
+.bmore{font-size:13px;color:var(--ink);display:inline-flex;gap:8px;align-items:center}
+.bcard:hover .bmore{color:var(--acc)}
+.ov.art{align-items:flex-start;overflow-y:auto;padding:0;background:rgba(5,5,5,.97)}
+.abox{width:min(760px,100%);margin:0 auto;padding:70px var(--pad) 90px}
+.abox .ah{aspect-ratio:16/8;border-radius:10px;overflow:hidden;margin-bottom:34px;background:#141414}
+.abox .ah img{width:100%;height:100%;object-fit:cover}
+.abox h1{font:700 clamp(26px,3.4vw,40px)/1.35 var(--ar);color:var(--ink);margin:14px 0 26px}
+.abox h2{font:600 19px/1.5 var(--ar);color:var(--ink);margin:30px 0 8px}
+.abox p,.abox li{font-size:16px;line-height:2.05;color:var(--txt)}
+.abox ul{padding-inline-start:20px;margin:6px 0}
+.abox .aend{margin-top:44px;padding-top:26px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center}
+@media (max-width:900px){.bgrid{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.bgrid{grid-template-columns:1fr}.abox{padding-top:60px}.abox p,.abox li{font-size:15px}}
 /* milestones */
 .ms{margin-top:clamp(70px,8vw,110px);text-align:center}
 .ms .kick{margin-bottom:34px}
@@ -224,7 +249,7 @@ video.pv.on{opacity:1}
 @media (max-width:600px){
  .brand{display:none}
  .nav{justify-content:center}
- .links{gap:18px;font-size:13px}
+ .links{gap:14px;font-size:12.5px}
  .hero-bar{padding:0 18px;font-size:12px}
  .hero-bar .loc span{display:none}
  .stats{grid-template-columns:repeat(4,1fr);margin:32px 0 28px}
@@ -255,6 +280,7 @@ video.pv.on{opacity:1}
   <a href="#about" data-s="about">عن أيوب</a>
   <a href="#films" data-s="films">الأفلام</a>
   <a href="#gallery" data-s="gallery">الصور</a>
+  <a href="#blog" data-s="blog">المدونة</a>
   <a href="#contact" data-s="contact">تواصل معي</a>
  </nav>
 </header>
@@ -362,6 +388,14 @@ video.pv.on{opacity:1}
  </div>
 </section>
 
+<!-- BLOG -->
+<section class="sec" id="blog" style="padding-top:0">
+ <div class="wrap">
+  <div class="sec-hd rv"><span class="kick">Journal</span><h2 class="h-bold">المدونة</h2></div>
+  <div class="bgrid" id="bgrid"></div>
+ </div>
+</section>
+
 <!-- CONTACT -->
 <section class="contact" id="contact">
  <div class="wrap">
@@ -392,6 +426,10 @@ video.pv.on{opacity:1}
  <button class="x" data-close aria-label="إغلاق">×</button>
  <div class="vbox" id="vbox"><div class="vframe" id="vframe"><div class="ld">LOADING…</div></div>
   <div class="vcap"><h3 id="vtitle"></h3><a id="vlink" href="#" target="_blank" rel="noopener">افتح على Google Drive ↗</a></div></div>
+</div>
+<div class="ov art" id="art" role="dialog" aria-modal="true" aria-labelledby="atitle">
+ <button class="x" data-close aria-label="إغلاق">×</button>
+ <article class="abox" id="abox"></article>
 </div>
 <div class="ov lb" id="lb" role="dialog" aria-modal="true" aria-label="عرض الصورة">
  <button class="x" data-close aria-label="إغلاق">×</button>
@@ -489,6 +527,42 @@ const half=Math.ceil(P.length/2);
 SV.forEach(([t,d],k)=>{const a=el('a','trow',`<span class="n">${pad(k+1)}</span><h3>${t}</h3><p>${d}</p><span class="ar">↖</span>`);a.href='#contact';$('#tbl').append(a)});
 PR.forEach(([img,t,d],k)=>$('#proc').append(el('div','pitem rv',`<div class="pi"><img src="./${img}.jpg" alt="" loading="lazy"></div><span class="y">STEP ${pad(k+1)}</span><h3>${t}</h3><p>${d}</p>`)));
 
+// blog posts — add a new post by copying one object below
+const POSTS=[
+ {slug:'event-prep',img:'./fv_f07.jpg',cat:'TIPS',t:'٥ أشياء جهّزها قبل تصوير فعاليتك',
+  ex:'التحضير قبل يوم التصوير هو نصف نجاح الفيلم. هذه أهم النقاط التي أسأل عنها قبل أي تغطية.',
+  body:`<p>أغلب مشاكل تصوير الفعاليات لا تحدث أثناء التصوير، بل قبله: هدف غير واضح، أو جدول ناقص، أو مكان لم يُجهَّز. هذه خمس نقاط أتفق عليها مع العميل قبل أي تغطية.</p>
+<h2>١. الهدف ومكان النشر</h2><p>هل الفيلم للسوشيال ميديا، أم للعرض على شاشة في الحفل، أم لأرشيف الجهة؟ الإجابة تحدد طول الفيلم، ومقاسه، وأسلوب التصوير من البداية.</p>
+<h2>٢. جدول الفعالية بالدقيقة</h2><p>أحتاج أوقات الافتتاح والكلمات وتوزيع الجوائز واللحظات المهمة، حتى أكون في المكان الصحيح قبلها لا بعدها.</p>
+<h2>٣. الأشخاص المهمون</h2><p>قائمة بالضيوف والمتحدثين والرعاة الذين يجب أن يظهروا في الفيلم، مع صور لهم إن أمكن. لا شيء أسوأ من فيلم يغيب عنه الضيف الرئيسي.</p>
+<h2>٤. الموقع والتصاريح</h2><p>وقت الدخول قبل الفعالية، وأماكن الوقوف المسموحة، ونقاط الكهرباء، وهل الإضاءة كافية داخل القاعة.</p>
+<h2>٥. ما الذي تحتاجه بعد الفعالية؟</h2><p>فيلم ملخّص؟ مقاطع قصيرة تُنشر في نفس اليوم؟ صور للمتحدثين؟ الاتفاق على المخرجات مبكرًا يعني أنني أصوّر من أجلها تحديدًا.</p>`},
+ {slug:'vertical-or-horizontal',img:'./fv_f08.jpg',cat:'FORMAT',t:'أفقي أم عمودي؟ كيف تختار مقاس فيلمك',
+  ex:'المقاس ليس تفصيلًا تقنيًا. هو يحدد أين سيُشاهَد فيلمك وكيف سيتفاعل معه الناس.',
+  body:`<p>كثير من العملاء يسألون: هل نصوّر أفقيًا أم عموديًا؟ الجواب يبدأ من سؤال آخر: أين سيُشاهَد الفيلم؟</p>
+<h2>الأفقي (16:9)</h2><p>مناسب ليوتيوب، والشاشات في المعارض والحفلات، والمواقع الإلكترونية، وأفلام الشركات التعريفية. يعطي مساحة للمكان والتفاصيل من حولك.</p>
+<h2>العمودي (9:16)</h2><p>مناسب لإنستغرام ريلز وتيك توك وسناب شات والستوري. يملأ شاشة الجوال بالكامل، ويركّز على شخص واحد أو لقطة واحدة.</p>
+<h2>الحل الأفضل غالبًا: الاثنان</h2><p>أغلب الجهات اليوم تحتاج النسختين. لذلك أخطط اللقطات من البداية بحيث تعمل في المقاسين، ثم أسلّم نسخة أفقية ونسخة عمودية من نفس التصوير، بدون يوم تصوير إضافي.</p>`},
+ {slug:'why-4k',img:'./fv_f11.jpg',cat:'GEAR',t:'لماذا أصوّر بدقة 4K حتى لو كان النشر على الجوال؟',
+  ex:'الجوال لا يعرض 4K بالكامل، فلماذا التصوير بها؟ لأن الفائدة الحقيقية تظهر في المونتاج.',
+  body:`<p>قد يبدو التصوير بدقة 4K مبالغة إذا كان الفيلم سيُنشر على إنستغرام. لكن الدقة العالية تعطيني مرونة كبيرة بعد التصوير.</p>
+<h2>القص بدون خسارة</h2><p>من لقطة 4K أفقية واحدة أستطيع استخراج نسخة عمودية واضحة، أو تقريب لقطة على وجه المتحدث، بدون أن تفقد الصورة جودتها.</p>
+<h2>صورة أنقى على كل الشاشات</h2><p>عندما تُصغَّر لقطة 4K إلى دقة أقل تبدو أوضح وأنظف من لقطة صُوّرت بالدقة الأقل من البداية.</p>
+<h2>جاهز للمستقبل</h2><p>الفيلم الذي يُعرض اليوم على الجوال قد يُعرض غدًا على شاشة كبيرة في معرض أو حفل. التصوير بدقة 4K على كاميرا Sony FX3 يعني أن المادة جاهزة لكل الاستخدامات.</p>`}];
+const readMin=h=>Math.max(1,Math.round(h.replace(/<[^>]+>/g,' ').split(/\s+/).filter(Boolean).length/180));
+POSTS.forEach((b,k)=>{const c=el('button','bcard rv',`<div class="bi"><img src="${b.img}" alt="" loading="lazy"></div><div class="bb"><span class="bmeta">${b.cat} · ${readMin(b.body)} MIN READ</span><h3>${b.t}</h3><p>${b.ex}</p><span class="bmore">اقرأ المقال ←</span></div>`);
+ c.style.setProperty('--d',k*.08+'s');c.onclick=()=>{location.hash='post/'+b.slug};$('#bgrid').append(c);});
+const art=$('#art');
+function openPost(slug){const k=POSTS.findIndex(b=>b.slug===slug);if(k<0)return false;const b=POSTS[k],nx=POSTS[(k+1)%POSTS.length];
+ $('#abox').innerHTML=`<div class="ah"><img src="${b.img}" alt=""></div><span class="bmeta">${b.cat} · ${readMin(b.body)} MIN READ</span><h1 id="atitle">${b.t}</h1>${b.body}
+ <div class="aend"><a class="btn" href="#post/${nx.slug}">المقال التالي: ${nx.t}</a><a class="btn" href="#contact" data-tocontact>تواصل معي</a></div>`;
+ art.classList.add('open');art.scrollTop=0;document.body.style.overflow='hidden';document.title=b.t+' · أيوب الجبري';art.querySelector('.x').focus();return true;}
+function closePost(){if(!art.classList.contains('open'))return;art.classList.remove('open');document.body.style.overflow='';document.title='أيوب الجبري · مصوّر ومنتج فيديو · الرياض';}
+function onHash(){const m=location.hash.match(/^#post\/(.+)$/);if(m){openPost(decodeURIComponent(m[1]))}else closePost();}
+addEventListener('hashchange',onHash);onHash();
+art.addEventListener('click',e=>{if(e.target===art||e.target.hasAttribute('data-close')){history.replaceState(null,'',location.pathname+location.search+'#blog');closePost();}
+ if(e.target.closest('[data-tocontact]')){closePost();}});
+
 // video modal
 const vm=$('#vm');let lastFocus=null;
 function openV(i){const f=byId[i];lastFocus=document.activeElement;
@@ -505,7 +579,7 @@ function showL(){li=(li+P.length)%P.length;$('#lbimg').src=`./ph_p${pad(P[li])}.
 function openL(k){lastFocus=document.activeElement;li=k;showL();lb.classList.add('open');document.body.style.overflow='hidden';lb.querySelector('.x').focus();}
 lb.querySelector('.pv').onclick=()=>{li--;showL()};lb.querySelector('.nx').onclick=()=>{li++;showL()};
 document.querySelectorAll('.ov').forEach(o=>o.addEventListener('click',e=>{if(e.target===o||e.target.hasAttribute('data-close'))closeAll()}));
-addEventListener('keydown',e=>{if(e.key==='Escape')closeAll();if(lb.classList.contains('open')){if(e.key==='ArrowLeft'){li++;showL()}if(e.key==='ArrowRight'){li--;showL()}}});
+addEventListener('keydown',e=>{if(e.key==='Escape'){closeAll();if(art.classList.contains('open')){history.replaceState(null,'',location.pathname+location.search+'#blog');closePost();}}if(lb.classList.contains('open')){if(e.key==='ArrowLeft'){li++;showL()}if(e.key==='ArrowRight'){li--;showL()}}});
 let tx=null;lb.addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
 lb.addEventListener('touchend',e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>40){li+=dx>0?1:-1;showL()}tx=null});
 
@@ -541,7 +615,7 @@ document.querySelectorAll('.rv').forEach(n=>io.observe(n));
 const links=[...document.querySelectorAll('.links a')];
 const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const id=e.target.id==='work'||e.target.id==='services'?null:e.target.id;if(!id)return;
  links.forEach(a=>a.classList.toggle('on',a.dataset.s===id))}}),{rootMargin:'-45% 0px -50% 0px'});
-['top','about','films','gallery','contact'].forEach(id=>spy.observe(document.getElementById(id)));
+['top','about','films','gallery','blog','contact'].forEach(id=>spy.observe(document.getElementById(id)));
 </script>
 </body>
 </html>
