@@ -12,10 +12,14 @@
 <meta name="theme-color" content="#0a0a0a">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%230a0a0a%22/%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%226%22 fill=%22%23f9452d%22/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+<link rel="preload" href="Al-Awwal-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+/* Al-Awwal — Saudi Ministry of Culture typeface (free for public use) */
+@font-face{font-family:"Al-Awwal";src:url("Al-Awwal-Regular.woff2") format("woff2");font-weight:100 500;font-display:swap;size-adjust:120%}
+@font-face{font-family:"Al-Awwal";src:url("Al-Awwal-Bold.woff2") format("woff2");font-weight:600 900;font-display:swap;size-adjust:120%}
 :root{color-scheme:dark;--bg:#0a0a0a;--bg2:#1e1e1e;--ink:#f5f5f5;--txt:#d2d2d2;--mut:#8e8e93;--line:rgba(245,245,245,.08);--line2:rgba(245,245,245,.14);--acc:#f9452d;
---ar:"Alexandria",system-ui,sans-serif;--en:"Inter","Alexandria",system-ui,sans-serif;--pad:max(4.2vw,18px);--ease:cubic-bezier(.2,.7,.2,1)}
+--ar:"Al-Awwal",system-ui,sans-serif;--en:"Inter","Al-Awwal",system-ui,sans-serif;--pad:max(4.2vw,18px);--ease:cubic-bezier(.2,.7,.2,1)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:56px}
 body{margin:0;background:var(--bg);color:var(--txt);font:400 16px/1.85 var(--ar);overflow-x:clip;-webkit-font-smoothing:antialiased}
@@ -125,7 +129,7 @@ video.pv.on{opacity:1}
 .bcard p{font-size:13.5px;line-height:1.85;color:var(--mut);flex:1}
 .bmore{font-size:13px;color:var(--ink);display:inline-flex;gap:8px;align-items:center}
 .bcard:hover .bmore{color:var(--acc)}
-.ov.art{align-items:flex-start;overflow-y:auto;padding:0;background:rgba(5,5,5,.97)}
+.ov.art{align-items:flex-start;overflow-y:auto;padding:0;background:#050505}
 .abox{width:min(760px,100%);margin:0 auto;padding:70px var(--pad) 90px}
 .abox .ah{aspect-ratio:16/8;border-radius:10px;overflow:hidden;margin-bottom:34px;background:#141414}
 .abox .ah img{width:100%;height:100%;object-fit:cover}
