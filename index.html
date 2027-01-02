@@ -94,6 +94,23 @@ h1,h2,h3,p{margin:0}
 .play::before{content:"";border-style:solid;border-width:6px 0 6px 10px;border-color:transparent transparent transparent #fff;margin-left:3px}
 .xrow:hover .play,.vcard:hover .play{opacity:1;transform:none}
 
+video.pv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .45s var(--ease);pointer-events:none}
+video.pv.on{opacity:1}
+.vcard video.pv{z-index:1}.vcard .vinfo,.vcard .play{z-index:3}
+.vcard:has(video.on) .play,.xrow:has(video.on) .play{opacity:0}
+/* tools */
+.tools{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(28px,4vw,60px);align-items:stretch}
+.tools-img{position:relative;border-radius:12px;overflow:hidden;min-height:420px;background:#141414}
+.tools-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 40%}
+.tools-img span{position:absolute;inset:auto 16px 14px auto;font:500 10.5px/1 var(--en);letter-spacing:.28em;color:rgba(255,255,255,.75)}
+.gtbl{border:1px solid var(--line2);border-radius:12px;overflow:hidden;align-self:center}
+.grow{display:grid;grid-template-columns:96px 1fr;gap:6px 22px;padding:22px 24px;border-top:1px solid var(--line);transition:background .25s}
+.grow:first-child{border-top:0}.grow:hover{background:#111}
+.grow .k{grid-row:span 2;font:500 10.5px/1.6 var(--en);letter-spacing:.24em;color:var(--mut);padding-top:5px}
+.grow h3{font:500 17px/1.4 var(--en);color:var(--ink);direction:ltr;text-align:right}
+.grow p{font-size:13.5px;line-height:1.8;color:var(--mut)}
+@media (max-width:900px){.tools{grid-template-columns:1fr}.tools-img{min-height:0;aspect-ratio:3/2}}
+@media (max-width:600px){.grow{grid-template-columns:1fr;padding:18px 16px}.grow .k{grid-row:auto;padding:0}}
 /* milestones */
 .ms{margin-top:clamp(70px,8vw,110px);text-align:center}
 .ms .kick{margin-bottom:34px}
@@ -279,9 +296,8 @@ h1,h2,h3,p{margin:0}
     <div class="stat"><b data-c="40">40</b><span>صورة مختارة</span></div>
    </div>
    <div class="pills rv">
-    <a class="pill" href="#work">أعمال مختارة</a><a class="pill" href="#films">الأفلام</a><a class="pill" href="#gallery">الصور</a><a class="pill" href="#contact">تواصل</a>
+    <a class="pill" href="#work">أعمال مختارة</a><a class="pill" href="#films">الأفلام</a><a class="pill" href="#gallery">الصور</a><a class="pill" href="#tools">المعدات</a><a class="pill" href="#contact">تواصل</a>
    </div>
-   <div class="gear rv"><span><em>Sony FX3</em></span><span>12–24mm · 24–70mm · 70–200mm</span><span>DJI Ronin S5 / S4</span><span>4K</span></div>
   </div>
  </div>
 </section>
@@ -317,6 +333,23 @@ h1,h2,h3,p{margin:0}
  <div class="sec-hd rv wrap"><span class="kick">Gallery</span><h2 class="h-bold">معرض الصور</h2></div>
  <div class="marq" id="m1"><div class="track"></div></div>
  <div class="marq rev" id="m2"><div class="track"></div></div>
+</section>
+
+<!-- TOOLS -->
+<section class="sec" id="tools" style="padding-top:0">
+ <div class="wrap">
+  <div class="sec-hd rv"><span class="kick">Tools of the trade</span><h2 class="h-bold">المعدات</h2></div>
+  <div class="tools">
+   <div class="tools-img rv"><img src="gear.jpg" alt="أيوب الجبري أثناء التصوير بكاميرا Sony FX3" loading="lazy"><span>ON SET</span></div>
+   <div class="gtbl rv" style="--d:.08s">
+    <div class="grow"><span class="k">CAMERA</span><h3>Sony FX3</h3><p>كاميرا سينمائية بمستشعر Full-frame، تصوّر بدقة 4K حتى 120 إطارًا في الثانية.</p></div>
+    <div class="grow"><span class="k">LENS</span><h3>12–24mm</h3><p>عدسة واسعة للمساحات الكبيرة والمعارض والمباني.</p></div>
+    <div class="grow"><span class="k">LENS</span><h3>24–70mm</h3><p>العدسة الأساسية للفعاليات والمقابلات والتصوير اليومي.</p></div>
+    <div class="grow"><span class="k">LENS</span><h3>70–200mm</h3><p>عدسة تقريب للرياضة والمسافات البعيدة واللقطات القريبة للوجوه.</p></div>
+    <div class="grow"><span class="k">GIMBAL</span><h3>DJI Ronin S5 / S4</h3><p>موازن يعطي حركة ناعمة وثابتة أثناء المشي وتتبّع الحركة.</p></div>
+   </div>
+  </div>
+ </div>
 </section>
 
 <!-- SERVICES + PROCESS -->
@@ -416,6 +449,7 @@ const PR=[
 
 const $=s=>document.querySelector(s), el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
 const pad=n=>String(n).padStart(2,'0'), thumb=i=>`./fv_f${pad(i)}.jpg`;
+const pv=i=>`<video class="pv" muted loop playsinline preload="none" data-src="./pv_f${pad(i)}.mp4" aria-hidden="true"></video>`;
 const dur=s=>`${Math.floor(s/60)}:${pad(s%60)}`;
 const byId=Object.fromEntries(F.map(f=>[f[0],f]));
 
@@ -424,7 +458,7 @@ $('#pat').innerHTML=Array(16).fill('AYOUB AYOUB AYOUB AYOUB').join('<br>');
 
 // selected work
 FE.forEach(([i,meta,t,d],k)=>{
- const r=el('div','xrow rv',`<div class="xnum">${pad(k+1)}</div><div><div class="xmeta">${meta}</div><h3>${t}</h3><p>${d}</p></div><div class="ximg"><img src="${thumb(i)}" alt="${t}" loading="lazy"><span class="play"></span></div>`);
+ const r=el('div','xrow rv',`<div class="xnum">${pad(k+1)}</div><div><div class="xmeta">${meta}</div><h3>${t}</h3><p>${d}</p></div><div class="ximg"><img src="${thumb(i)}" alt="${t}" loading="lazy">${pv(i)}<span class="play"></span></div>`);
  r.tabIndex=0;r.setAttribute('role','button');r.onclick=()=>openV(i);r.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openV(i)}};
  $('#xp').append(r);
 });
@@ -433,7 +467,7 @@ FE.forEach(([i,meta,t,d],k)=>{
 const order=[...HL,...F.map(f=>f[0]).filter(i=>!HL.includes(i))];
 order.forEach((i,k)=>{
  const f=byId[i];
- const c=el('button','vcard rv'+(k>=HL.length?' x':''),`<img src="${thumb(i)}" alt="" loading="lazy"><span class="play"></span><div class="vinfo"><h3>${f[2]}</h3><span>${CAT[f[3]]} · <bdi>${dur(f[4])}</bdi>${f[5]==='4K'?' · <bdi>4K</bdi>':''}</span></div>`);
+ const c=el('button','vcard rv'+(k>=HL.length?' x':''),`<img src="${thumb(i)}" alt="" loading="lazy">${pv(i)}<span class="play"></span><div class="vinfo"><h3>${f[2]}</h3><span>${CAT[f[3]]} · <bdi>${dur(f[4])}</bdi>${f[5]==='4K'?' · <bdi>4K</bdi>':''}</span></div>`);
  c.style.setProperty('--d',(k%2)*.08+'s');c.setAttribute('aria-label','شاهد '+f[2]);c.onclick=()=>openV(i);
  $('#vgrid').append(c);
 });
@@ -477,6 +511,19 @@ lb.addEventListener('touchend',e=>{if(tx==null)return;const dx=e.changedTouches[
 
 // touch: pause marquee while finger is on it
 document.querySelectorAll('.marq').forEach(m=>{m.addEventListener('touchstart',()=>m.classList.add('hold'),{passive:true});m.addEventListener('touchend',()=>setTimeout(()=>m.classList.remove('hold'),1200))});
+
+// preview clips: play on hover (mouse) or when in view (touch)
+const canHover=matchMedia('(hover:hover) and (pointer:fine)').matches;
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches||(navigator.connection&&navigator.connection.saveData);
+function pvPlay(v){if(!v||calm)return;if(!v.src)v.src=v.dataset.src;const p=v.play();if(p&&p.catch)p.catch(()=>{});}
+function pvStop(v){if(!v)return;v.pause();v.classList.remove('on');try{v.currentTime=0}catch(e){}}
+document.querySelectorAll('video.pv').forEach(v=>v.addEventListener('playing',()=>v.classList.add('on')));
+if(canHover){document.querySelectorAll('.vcard,.xrow').forEach(c=>{const v=c.querySelector('video.pv');
+  c.addEventListener('mouseenter',()=>pvPlay(v));c.addEventListener('mouseleave',()=>pvStop(v));
+  c.addEventListener('focus',()=>pvPlay(v));c.addEventListener('blur',()=>pvStop(v));});}
+else if(!calm){const pio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target.querySelector('video.pv');
+  if(e.isIntersecting&&e.intersectionRatio>=.6){document.querySelectorAll('video.pv').forEach(o=>{if(o!==v&&!o.paused)pvStop(o)});pvPlay(v);}else pvStop(v);}),{threshold:[0,.6,1]});
+  document.querySelectorAll('.vcard,.xrow .ximg').forEach(c=>pio.observe(c));}
 
 // hero scroll progress
 const hero=$('.hero');let tick=false;
