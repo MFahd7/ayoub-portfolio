@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>أيوب الجبري · مصوّر ومنتج فيديو · الرياض</title>
-<meta name="description" content="أيوب الجبري، مصوّر ومنتج فيديو في الرياض: إعلانات، أفلام شركات، وتغطيات فعاليات ومعارض ورياضة.">
-<meta property="og:title" content="أيوب الجبري · مصوّر ومنتج فيديو">
+<title>Ayoub Algbry · مصوّر ومنتج فيديو · الرياض</title>
+<meta name="description" content="Ayoub Algbry، مصوّر ومنتج فيديو في الرياض: إعلانات، أفلام شركات، وتغطيات فعاليات ومعارض ورياضة.">
+<meta property="og:title" content="Ayoub Algbry · مصوّر ومنتج فيديو">
 <meta property="og:description" content="إعلانات، أفلام شركات، وتغطيات فعاليات كبرى في الرياض.">
 <meta property="og:image" content="https://mfahd7.github.io/ayoub-portfolio/fv_f12.jpg">
 <meta property="og:type" content="website">
@@ -50,7 +50,7 @@ h1,h2,h3,p{margin:0}
 .hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;filter:grayscale(1) contrast(1.06);transform:scale(calc(1.12 - var(--p,0)*.12));will-change:transform}
 .hero-stick::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.15) 0%,rgba(0,0,0,0) 35%,rgba(0,0,0,.55) 80%,rgba(0,0,0,.8) 100%);pointer-events:none}
 .hero-txt{position:absolute;z-index:2;inset:auto 0 clamp(70px,16vh,170px);text-align:center;padding:0 var(--pad)}
-.hero-name{font:600 clamp(46px,7.6vw,112px)/1.1 var(--ar);color:#fff;letter-spacing:-.01em;
+.hero-name{font:600 clamp(44px,7.4vw,108px)/1.1 var(--en);letter-spacing:-.02em;color:#fff;letter-spacing:-.01em;
  -webkit-mask-image:linear-gradient(to left,#000 45%,transparent 55%);mask-image:linear-gradient(to left,#000 45%,transparent 55%);-webkit-mask-size:240% 100%;mask-size:240% 100%;-webkit-mask-position:0 0;mask-position:0 0;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;filter:blur(10px);opacity:.2;animation:nameIn 1.8s .35s var(--ease) forwards}
 @keyframes nameIn{to{-webkit-mask-position:100% 0;mask-position:100% 0;filter:blur(0);opacity:1}}
 .hero-role{margin-top:clamp(14px,2.4vh,26px);font:400 clamp(11px,1.05vw,14px)/1.6 var(--en);letter-spacing:.2em;color:rgba(255,255,255,.86);direction:ltr;opacity:calc((var(--p,0) - .18)*3.5);transform:translateY(calc((1 - min(1,var(--p,0)*3))*16px))}
@@ -140,6 +140,14 @@ video.pv.on{opacity:1}
 .abox .aend{margin-top:44px;padding-top:26px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center}
 @media (max-width:900px){.bgrid{grid-template-columns:1fr 1fr}}
 @media (max-width:600px){.bgrid{grid-template-columns:1fr}.abox{padding-top:60px}.abox p,.abox li{font-size:15px}}
+.phc::after{background:linear-gradient(180deg,transparent 60%,rgba(0,0,0,.35))}
+.phc img{object-position:50% 35%}
+.zoom{position:absolute;z-index:3;inset:14px auto auto 14px;width:38px;height:38px;border-radius:50%;background:rgba(10,10,10,.65);backdrop-filter:blur(6px);opacity:0;transform:scale(.85);transition:.35s var(--ease)}
+.zoom::before,.zoom::after{content:"";position:absolute;background:#fff;left:50%;top:50%;transform:translate(-50%,-50%)}
+.zoom::before{width:14px;height:1.5px}.zoom::after{width:1.5px;height:14px}
+.phc:hover .zoom,.phc:focus-visible .zoom{opacity:1;transform:none}
+.vgrid .vcard.x{display:none}.vgrid.all .vcard.x{display:block}
+.about h2.aname{font:300 clamp(34px,3.4vw,46px)/1.2 var(--en);letter-spacing:-.01em;text-align:right}
 /* milestones */
 .ms{margin-top:clamp(70px,8vw,110px);text-align:center}
 .ms .kick{margin-bottom:34px}
@@ -162,7 +170,6 @@ video.pv.on{opacity:1}
 .vmore{display:flex;justify-content:center;margin-top:34px}
 .btn{display:inline-flex;align-items:center;gap:10px;padding:11px 22px;border:1px solid var(--line2);border-radius:999px;color:var(--ink);font-size:14px;transition:.25s}
 .btn:hover{background:var(--ink);color:#0a0a0a}
-.vgrid .vcard.x{display:none}.vgrid.all .vcard.x{display:block}
 
 /* gallery */
 .marq{overflow:hidden;direction:ltr;padding:0 0 4px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
@@ -281,7 +288,7 @@ video.pv.on{opacity:1}
  <a class="brand" href="#top">AYOUB ALGBRY</a>
  <nav class="links" aria-label="القائمة">
   <a href="#top" data-s="top" class="on">الرئيسية</a>
-  <a href="#about" data-s="about">عن أيوب</a>
+  <a href="#about" data-s="about">عن <span class="en">Ayoub</span></a>
   <a href="#films" data-s="films">الأفلام</a>
   <a href="#gallery" data-s="gallery">الصور</a>
   <a href="#blog" data-s="blog">المدونة</a>
@@ -293,9 +300,9 @@ video.pv.on{opacity:1}
 <!-- HERO: replace v3/hero.jpg with Ayoub's portrait (it is shown in black & white automatically) -->
 <section class="hero" id="top">
  <div class="hero-stick">
-  <img class="hero-img" src="hero.jpg" alt="أيوب الجبري" fetchpriority="high">
+  <img class="hero-img" src="hero.jpg" alt="Ayoub Algbry" fetchpriority="high">
   <div class="hero-txt">
-   <h1 class="hero-name">أيوب الجبري</h1>
+   <h1 class="hero-name en">Ayoub Algbry</h1>
    <p class="hero-role">VIDEOGRAPHER &nbsp;|&nbsp; VIDEO PRODUCER &nbsp;|&nbsp; PHOTOGRAPHER</p>
   </div>
  </div>
@@ -315,7 +322,7 @@ video.pv.on{opacity:1}
   </div>
   <div>
    <span class="kick rv">About the artist</span>
-   <h2 class="rv" style="--d:.06s">أيوب الجبري</h2>
+   <h2 class="rv en aname" style="--d:.06s">Ayoub Algbry</h2>
    <p class="role rv" style="--d:.12s">VIDEOGRAPHER | VIDEO PRODUCER | PHOTOGRAPHER</p>
    <div class="rule rv"></div>
    <p class="bio rv">أصوّر الإعلانات وأفلام الشركات وتغطيات الفعاليات الكبرى في الرياض، من <b>موسم الرياض</b> و<b>كأس السعودية</b> إلى <b>كأس العالم للرياضات الإلكترونية</b> ومعارض الصناعة. أعمل على الفيلم كاملاً: أفهم الرسالة، أخطط اللقطات، أصوّر بدقة 4K وحركة ناعمة، ثم أسلّم المونتاج والتلوين بنسخ أفقية وعمودية لكل منصة.</p>
@@ -354,15 +361,17 @@ video.pv.on{opacity:1}
  <div class="wrap">
   <div class="sec-hd rv"><span class="kick">Selected work</span><h2 class="h-bold">أفلامي</h2></div>
   <div class="vgrid" id="vgrid"></div>
-  <div class="vmore"><button class="btn" id="vall">عرض كل الأفلام <span class="en">(23)</span></button></div>
+  <div class="vmore"><button class="btn" id="vall">عرض كل الفيديوهات <span class="en">(23)</span></button></div>
  </div>
 </section>
 
 <!-- GALLERY -->
 <section class="sec" id="gallery" style="padding-top:0">
- <div class="sec-hd rv wrap"><span class="kick">Gallery</span><h2 class="h-bold">معرض الصور</h2></div>
- <div class="marq" id="m1"><div class="track"></div></div>
- <div class="marq rev" id="m2"><div class="track"></div></div>
+ <div class="wrap">
+  <div class="sec-hd rv"><span class="kick">Gallery</span><h2 class="h-bold">معرض الصور</h2></div>
+  <div class="vgrid pgrid" id="pgrid"></div>
+  <div class="vmore"><button class="btn" id="pall">عرض كل الصور <span class="en">(40)</span></button></div>
+ </div>
 </section>
 
 <!-- TOOLS -->
@@ -370,7 +379,7 @@ video.pv.on{opacity:1}
  <div class="wrap">
   <div class="sec-hd rv"><span class="kick">Tools of the trade</span><h2 class="h-bold">المعدات</h2></div>
   <div class="tools">
-   <div class="tools-img rv"><img src="gear.jpg" alt="أيوب الجبري أثناء التصوير بكاميرا Sony FX3" loading="lazy"><span>ON SET</span></div>
+   <div class="tools-img rv"><img src="gear.jpg" alt="Ayoub Algbry أثناء التصوير بكاميرا Sony FX3" loading="lazy"><span>ON SET</span></div>
    <div class="gtbl rv" style="--d:.08s">
     <div class="grow"><span class="k">CAMERA</span><h3>Sony FX3</h3><p>كاميرا سينمائية بمستشعر Full-frame، تصوّر بدقة 4K حتى 120 إطارًا في الثانية.</p></div>
     <div class="grow"><span class="k">LENS</span><h3>12–24mm</h3><p>عدسة واسعة للمساحات الكبيرة والمعارض والمباني.</p></div>
@@ -416,12 +425,12 @@ video.pv.on{opacity:1}
      </div>
     </div>
     <div class="cpills">
-     <a class="pill" href="#about">عن أيوب</a><a class="pill" href="#films">الأفلام</a><a class="pill" href="#gallery">الصور</a><a class="pill" href="#top">الرئيسية</a>
+     <a class="pill" href="#about">عن <span class="en">Ayoub</span></a><a class="pill" href="#films">الأفلام</a><a class="pill" href="#gallery">الصور</a><a class="pill" href="#top">الرئيسية</a>
     </div>
    </div>
   </div>
   <div class="giant" aria-hidden="true">AYOUB</div>
-  <footer class="foot"><span>© <span class="en">2026</span> أيوب الجبري · مصوّر ومنتج فيديو · الرياض</span><span class="en">Sony FX3 · 4K</span></footer>
+  <footer class="foot"><span>© <span class="en">2026 Ayoub Algbry</span> · مصوّر ومنتج فيديو · الرياض</span><span class="en">Sony FX3 · 4K</span></footer>
  </div>
 </section>
 </main>
@@ -514,18 +523,16 @@ order.forEach((i,k)=>{
  $('#vgrid').append(c);
 });
 $('#vall').onclick=e=>{const g=$('#vgrid');g.classList.toggle('all');const on=g.classList.contains('all');
- e.currentTarget.innerHTML=on?'عرض أفلام أقل':'عرض كل الأفلام <span class="en">(23)</span>';
+ e.currentTarget.innerHTML=on?'عرض فيديوهات أقل':'عرض كل الفيديوهات <span class="en">(23)</span>';
  if(on) g.querySelectorAll('.x').forEach(n=>n.classList.add('in')); else $('#films').scrollIntoView({behavior:'smooth'});};
 
-// gallery marquees (two rows, opposite directions)
-const half=Math.ceil(P.length/2);
-[[P.slice(0,half),'#m1'],[P.slice(half),'#m2']].forEach(([list,sel])=>{
- const tr=$(sel+' .track');
- [...list,...list].forEach((p,k)=>{const b=el('button','',`<img src="./ph_p${pad(p)}s.jpg" alt="صورة من أعمال أيوب" loading="lazy" draggable="false">`);
-  if(k>=list.length){b.setAttribute('aria-hidden','true');b.tabIndex=-1}
-  b.onclick=()=>openL(P.indexOf(p));tr.append(b)});
- tr.style.setProperty('--dur',list.length*5.5+'s');
-});
+// photo gallery: same grid as the videos, first 8 shown
+const PFIRST=8;
+P.forEach((p,k)=>{const b=el('button','vcard phc rv'+(k>=PFIRST?' x':''),`<img src="./ph_p${pad(p)}s.jpg" srcset="./ph_p${pad(p)}s.jpg 720w, ./ph_p${pad(p)}.jpg 1600w" sizes="(max-width:900px) 100vw, 560px" alt="صورة من أعمال Ayoub Algbry" loading="lazy"><span class="zoom" aria-hidden="true"></span>`);
+ b.style.setProperty('--d',(k%2)*.08+'s');b.setAttribute('aria-label','عرض الصورة '+(k+1));b.onclick=()=>openL(k);$('#pgrid').append(b);});
+$('#pall').onclick=e=>{const g=$('#pgrid');g.classList.toggle('all');const on=g.classList.contains('all');
+ e.currentTarget.innerHTML=on?'عرض صور أقل':'عرض كل الصور <span class="en">(40)</span>';
+ if(on) g.querySelectorAll('.x').forEach(n=>n.classList.add('in')); else $('#gallery').scrollIntoView({behavior:'smooth'});};
 
 // services + process
 SV.forEach(([t,d],k)=>{const a=el('a','trow',`<span class="n">${pad(k+1)}</span><h3>${t}</h3><p>${d}</p><span class="ar">↖</span>`);a.href='#contact';$('#tbl').append(a)});
@@ -560,8 +567,8 @@ const art=$('#art');
 function openPost(slug){const k=POSTS.findIndex(b=>b.slug===slug);if(k<0)return false;const b=POSTS[k],nx=POSTS[(k+1)%POSTS.length];
  $('#abox').innerHTML=`<div class="ah"><img src="${b.img}" alt=""></div><span class="bmeta">${b.cat} · ${readMin(b.body)} MIN READ</span><h1 id="atitle">${b.t}</h1>${b.body}
  <div class="aend"><a class="btn" href="#post/${nx.slug}">المقال التالي: ${nx.t}</a><a class="btn" href="#contact" data-tocontact>تواصل معي</a></div>`;
- art.classList.add('open');art.scrollTop=0;document.body.style.overflow='hidden';document.title=b.t+' · أيوب الجبري';art.querySelector('.x').focus();return true;}
-function closePost(){if(!art.classList.contains('open'))return;art.classList.remove('open');document.body.style.overflow='';document.title='أيوب الجبري · مصوّر ومنتج فيديو · الرياض';}
+ art.classList.add('open');art.scrollTop=0;document.body.style.overflow='hidden';document.title=b.t+' · Ayoub Algbry';art.querySelector('.x').focus();return true;}
+function closePost(){if(!art.classList.contains('open'))return;art.classList.remove('open');document.body.style.overflow='';document.title='Ayoub Algbry · مصوّر ومنتج فيديو · الرياض';}
 function onHash(){const m=location.hash.match(/^#post\/(.+)$/);if(m){openPost(decodeURIComponent(m[1]))}else closePost();}
 addEventListener('hashchange',onHash);onHash();
 art.addEventListener('click',e=>{if(e.target===art||e.target.hasAttribute('data-close')){history.replaceState(null,'',location.pathname+location.search+'#blog');closePost();}
@@ -587,8 +594,6 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){closeAll();if(art.classList.
 let tx=null;lb.addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
 lb.addEventListener('touchend',e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>40){li+=dx>0?1:-1;showL()}tx=null});
 
-// touch: pause marquee while finger is on it
-document.querySelectorAll('.marq').forEach(m=>{m.addEventListener('touchstart',()=>m.classList.add('hold'),{passive:true});m.addEventListener('touchend',()=>setTimeout(()=>m.classList.remove('hold'),1200))});
 
 // preview clips: play on hover (mouse) or when in view (touch)
 const canHover=matchMedia('(hover:hover) and (pointer:fine)').matches;
